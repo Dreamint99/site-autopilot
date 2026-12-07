@@ -7,16 +7,26 @@ from common import load_config, fetch, sitemaps_from_robots, page_facts, ROOT
 def check(site):
     d = site["domain"]; problems = []
     st, html, final = fetch(f"https://{d}/", timeout=40)
+    challenge = bool(re.search(
+        r"cf-browser-verification|cdn-cgi/challenge|just a moment|attention required|challenge-platform",
+        html, re.I))
     if st != 200:
         problems.append(f"homepage HTTP {st}")
+    elif challenge:
+        # GitHub-hosted runners are often served a CF interstitial; that is not a site outage.
+        print(f"{d:28} homepage is a Cloudflare challenge ({len(html)} bytes) — skipping analytics check")
     else:
         f = page_facts(html)
         if "noindex" in f["robots"]:
             problems.append("homepage has meta robots noindex")
         if not f["title"]:
             problems.append("homepage has no <title>")
-        if not re.search(r"googletagmanager\.com/gtag/js|G-[A-Z0-9]{6,}|GTM-[A-Z0-9]+", html):
-            problems.append("no GA4/GTM tag found on homepage")
+        has_analytics = bool(re.search(
+            r"googletagmanager\.com|google-analytics\.com|gtag/js|gtag\(|G-[A-Z0-9]{6,}|GTM-[A-Z0-9]+"
+            r"|zaraz|clarity\.ms|data-cf-beacon|cloudflareinsights|GoogleAnalyticsObject",
+            html, re.I))
+        if not has_analytics:
+            problems.append(f"no analytics tag found on homepage ({len(html)} bytes)")
     rst, robots, maps = sitemaps_from_robots(d)
     if rst != 200:
         problems.append(f"robots.txt HTTP {rst}")
