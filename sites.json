@@ -25,22 +25,40 @@
    "domain": "visapoint.net",
    "kind": "worker",
    "content_source": "AutoBlog autoblog-drip.yml (walvi) + visa-check-batch.yml",
-   "indexnow_key": null,
-   "indexnow": false
+   "indexnow_key": "7cb730425493bd6250188aee25110d83",
+   "indexnow": true,
+   "noindex_paths": [
+    "/bangladesh-to-finland-work-permit-2026-cost-process",
+    "/carpenter-salary-hungary-2026-hourly-pay-net-savings",
+    "/germany-schengen-visa-2026-eur80-fee-15-day-processing-south-asia-guid",
+    "/ghana-to-hungary-work-permit-2026-cost-process-salary-guide",
+    "/how-to-check-uae-visa-status-online-2026-step-by-step-guide",
+    "/how-to-spot-fake-european-job-offers-scam-checklist-for-work",
+    "/hvac-technician-salary-in-bulgaria-2026-gross-net-savings-gu",
+    "/morocco-to-bulgaria-work-permit-2026-cost-process-salary-gui",
+    "/north-macedonia-to-romania-work-permit-2026-process-salary-c",
+    "/painter-salary-in-croatia-2026-gross-net-savings-guide",
+    "/poland-skilled-trade-jobs-salaries-savings-visas-2026",
+    "/poland-skilled-trade-jobs-salary-savings-visa-guide",
+    "/serbia-to-slovenia-work-permit-2026-process-salary-costs",
+    "/truck-driver-salary-europe-2026-poland-vs-croatia-vs-lithuania",
+    "/welder-jobs-in-croatia-2026-pay-permits-savings"
+   ],
+   "noindex_note": "Edge rule vp_noindex_thin_20261207 (X-Robots-Tag) — not visible in HTML, so the gate skips these paths"
   },
   {
    "domain": "countly.net",
    "kind": "worker",
    "content_source": "AutoBlog autoblog-drip.yml",
-   "indexnow_key": null,
-   "indexnow": false
+   "indexnow_key": "7cb730425493bd6250188aee25110d83",
+   "indexnow": true
   },
   {
    "domain": "infkey.com",
    "kind": "worker",
    "content_source": "AutoBlog autoblog-drip.yml + aim-news.yml",
-   "indexnow_key": null,
-   "indexnow": false
+   "indexnow_key": "7cb730425493bd6250188aee25110d83",
+   "indexnow": true
   },
   {
    "domain": "aiuniversitybd.com",

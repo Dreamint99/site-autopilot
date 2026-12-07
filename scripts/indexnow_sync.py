@@ -27,6 +27,9 @@ def recent(lastmod, days):
 
 def gate(url, site, thin_words, seen_titles):
     """Quality gate. Returns (ok, reason, facts)."""
+    from urllib.parse import urlparse
+    if urlparse(url).path.rstrip("/") in {x.rstrip("/") for x in site.get("noindex_paths", [])}:
+        return False, "noindex at the edge (X-Robots-Tag rule), not submitted", {}
     st, html, final = fetch(url, timeout=40, retries=1)
     if st != 200:
         return False, f"HTTP {st}", {}
