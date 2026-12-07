@@ -1,0 +1,60 @@
+name: Site autopilot (monitor + quality gate + IndexNow)
+
+on:
+  schedule:
+    - cron: "20 4 * * *"     # 05:20 Budapest: full run (health, generator watch, gate + IndexNow)
+    - cron: "20 16 * * *"    # 17:20 Budapest: full run (catches the evening AutoBlog posts)
+    - cron: "50 */3 * * *"   # every 3 h: health + generator watch only
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full | health"
+        default: full
+      dry_run:
+        description: "true = do not submit to IndexNow or touch issues"
+        default: "false"
+
+permissions:
+  contents: write   # commit state/ (sitemap baselines)
+  issues: write     # failure alerts
+  actions: read
+
+concurrency:
+  group: site-autopilot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # Kill switch: set repository variable AUTOPILOT_PAUSED=true to skip every run.
+    if: vars.AUTOPILOT_PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      AUTOPILOT_DRY_RUN: ${{ github.event.inputs.dry_run == 'true' || vars.AUTOPILOT_DRY_RUN == 'true' }}
+      FULL: ${{ github.event.inputs.mode == 'full' || github.event.schedule == '20 4 * * *' || github.event.schedule == '20 16 * * *' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode != 'health') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Health check (all sites)
+        run: python scripts/monitor.py
+      - name: Watch AutoBlog content generators
+        run: python scripts/watch_autoblog.py || echo "watcher failed (non-fatal)"
+      - name: Quality gate + IndexNow
+        if: env.FULL == 'true'
+        run: python scripts/indexnow_sync.py
+      - name: Alerts (GitHub issues) + summary
+        if: always()
+        run: |
+          python scripts/alerts.py
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save state
+        if: env.FULL == 'true' && env.AUTOPILOT_DRY_RUN != 'true'
+        run: |
+          git config user.name "site-autopilot"
+          git config user.email "site-autopilot@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet || git commit -m "state: $(date -u +%F' '%H:%M) UTC" -q
+          git pull --rebase -q && git push -q

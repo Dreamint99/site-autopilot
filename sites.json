@@ -1,0 +1,133 @@
+{
+ "sites": [
+  {
+   "domain": "probashiinfo.com",
+   "kind": "wordpress",
+   "content_source": "AutoBlog probashi-drip.yml (3/day) + fx-report + bmet-report",
+   "indexnow_key": null,
+   "indexnow": false
+  },
+  {
+   "domain": "coloursofbangladesh.com",
+   "kind": "code",
+   "content_source": "AutoBlog banglatimeline-news.yml + TCB bazar cron",
+   "indexnow_key": "c0b7a1e5d9f24b8e8f3a6d2c4b1e9a70",
+   "indexnow": true
+  },
+  {
+   "domain": "gccguide.com",
+   "kind": "worker",
+   "content_source": "AutoBlog autoblog-drip.yml (gccguide 1/day) + gcc-data worker",
+   "indexnow_key": "79a474e5b7a5f0da0c561326b4d07d33",
+   "indexnow": true
+  },
+  {
+   "domain": "visapoint.net",
+   "kind": "worker",
+   "content_source": "AutoBlog autoblog-drip.yml (walvi) + visa-check-batch.yml",
+   "indexnow_key": null,
+   "indexnow": false
+  },
+  {
+   "domain": "countly.net",
+   "kind": "worker",
+   "content_source": "AutoBlog autoblog-drip.yml",
+   "indexnow_key": null,
+   "indexnow": false
+  },
+  {
+   "domain": "infkey.com",
+   "kind": "worker",
+   "content_source": "AutoBlog autoblog-drip.yml + aim-news.yml",
+   "indexnow_key": null,
+   "indexnow": false
+  },
+  {
+   "domain": "aiuniversitybd.com",
+   "kind": "code",
+   "content_source": "none (manual)",
+   "indexnow_key": "075460e1bc109421d080660191479695",
+   "indexnow": true
+  },
+  {
+   "domain": "dreamintcs.com",
+   "kind": "code",
+   "content_source": "none (manual)",
+   "indexnow_key": "fddef262e561a47f1944f0fd4d2527fd",
+   "indexnow": true
+  },
+  {
+   "domain": "ninetymins.com",
+   "kind": "worker",
+   "content_source": "AutoBlog autoblog-drip.yml + cricket-feed.yml",
+   "indexnow_key": "b9e8ede169d2ae5c0c257005c6b9f48a",
+   "indexnow": true
+  },
+  {
+   "domain": "makercrown.com",
+   "kind": "worker",
+   "content_source": "accolo daily job (own IndexNow; skipped here)",
+   "indexnow_key": null,
+   "indexnow": false
+  },
+  {
+   "domain": "buddysocial.app",
+   "kind": "code",
+   "content_source": "none",
+   "indexnow_key": null,
+   "indexnow": false,
+   "exclude_paths": [
+    "/moments",
+    "/chat",
+    "/vault",
+    "/u/",
+    "/profile",
+    "/teen",
+    "/private",
+    "/messages"
+   ]
+  },
+  {
+   "domain": "findsoul.app",
+   "kind": "code",
+   "content_source": "none",
+   "indexnow_key": "08262151d8552dfb6aeebcaf69445bc8",
+   "indexnow": true
+  },
+  {
+   "domain": "dreamithq.com",
+   "kind": "code",
+   "content_source": "guides via manual pSEO runs",
+   "indexnow_key": "a57879a41f45dbe070e0d3002c9df627",
+   "indexnow": true
+  },
+  {
+   "domain": "masum.dreamithq.com",
+   "kind": "code",
+   "content_source": "none",
+   "indexnow_key": "83e356902bc8cf828dbd1f325d21498a",
+   "indexnow": true
+  },
+  {
+   "domain": "qount.net",
+   "kind": "code",
+   "content_source": "none",
+   "indexnow_key": "2d93421812a70695bbee8725e7ca4fa7",
+   "indexnow": true
+  },
+  {
+   "domain": "moneybag.mydreamit.dev",
+   "kind": "code",
+   "content_source": "none",
+   "indexnow_key": "87d60085d9dcb70f53244640f4b00b6e",
+   "indexnow": true
+  }
+ ],
+ "limits": {
+  "indexnow_max_urls_per_site_per_run": 500,
+  "first_run_recent_days": 3,
+  "audit_samples_per_site": 8,
+  "thin_words": 200,
+  "gate_max_fetch_per_site_per_run": 150
+ }
+}
