@@ -29,3 +29,9 @@ Honest outlook: 20–30k monthly visitors per site next week is not reachable. p
 
 ## Rollback
 Revert the commits, or set the repository variable `AUTOPILOT_PAUSED=true`. For IndexNow alone, set `"indexnow": false` for a domain in `sites.json`.
+
+## SE-27 "do all" (05:18–05:45 Budapest)
+- probashiinfo: Mauritius + Romania duplicates merged and 301'd (AutoBlog run 47749104999, artifact `se27-merge-backup-47749104999`). The keepers carry dated official figures.
+- Hubs/related: already present on visapoint, countly and gccguide; infkey articles are noindex by design. No deploys.
+- Homepage UI/CWV: no deploy (visapoint has no parity build for live 6e0d9cdb; countly basic signals fine; COB = banglatimeline Worker, skipped).
+- ninetymins: empty sitemap-h2h removed from Search Console (no h2h pages exist; it was never in the index). Rollback: resubmit it.
